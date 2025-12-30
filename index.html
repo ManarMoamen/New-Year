@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مذكراتنا المشتركة 2026 ✨</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Amiri', serif;
+            background: #fdf5e6;
+            background-image: radial-gradient(#d2b48c 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            color: #5d4037;
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 10px; border-bottom: 2px solid #8d6e63; display: inline-block; }
+
+        .notebook-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            width: 90%;
+            max-width: 1200px;
+            padding-bottom: 50px;
+        }
+
+        .page-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 2px;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            border-left: 15px solid;
+        }
+
+        .q1 { border-left-color: #a8dadc; }
+        .q2 { border-left-color: #b7e4c7; }
+        .q3 { border-left-color: #ffd166; }
+        .q4 { border-left-color: #e63946; }
+
+        h2 { color: #333; margin-top: 0; font-size: 1.5rem; }
+        .date-label { font-size: 0.9rem; color: #888; margin-bottom: 15px; }
+
+        .writing-area {
+            flex-grow: 1;
+            width: 100%;
+            border: none;
+            background: repeating-linear-gradient(transparent, transparent 31px, #e5e5e5 31px, #e5e5e5 32px);
+            line-height: 32px;
+            padding: 8px 10px;
+            font-size: 1.2rem;
+            color: #444;
+            resize: none;
+            outline: none;
+            background-attachment: local;
+        }
+
+        .save-indicator {
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            font-size: 0.7rem;
+            color: #2ecc71;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .decoration {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            opacity: 0.2;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>مخطوطة عامنا الجديد 2026</h1>
+    <p>هنا نسطر أحلامنا بكلماتنا الخاصة..</p>
+</header>
+
+<div class="notebook-container">
+    <div class="page-card q1">
+        <div class="decoration">❄️</div>
+        <h2>الربع الأول</h2>
+        <div class="date-label">يناير - مارس | موسم البدايات</div>
+        <textarea class="writing-area" id="text-q1" placeholder="اكتبي هنا أمنياتكما، وعودكما، أو حتى رسالة حب للبداية..." oninput="saveData('q1')"></textarea>
+        <span class="save-indicator" id="save-q1">تم الحفظ تلقائياً ✓</span>
+    </div>
+
+    <div class="page-card q2">
+        <div class="decoration">🌸</div>
+        <h2>الربع الثاني</h2>
+        <div class="date-label">أبريل - يونيو | موسم الإزهار</div>
+        <textarea class="writing-area" id="text-q2" placeholder="ماذا سنحقق حين تتفتح الأزهار؟" oninput="saveData('q2')"></textarea>
+        <span class="save-indicator" id="save-q2">تم الحفظ تلقائياً ✓</span>
+    </div>
+
+    <div class="page-card q3">
+        <div class="decoration">☀️</div>
+        <h2>الربع الثالث</h2>
+        <div class="date-label">يوليو - سبتمبر | موسم الانطلاق</div>
+        <textarea class="writing-area" id="text-q3" placeholder="اكتبي عن مغامرات الصيف المخطط لها..." oninput="saveData('q3')"></textarea>
+        <span class="save-indicator" id="save-q3">تم الحفظ تلقائياً ✓</span>
+    </div>
+
+    <div class="page-card q4">
+        <div class="decoration">🍂</div>
+        <h2>الربع الرابع</h2>
+        <div class="date-label">أكتوبر - ديسمبر | موسم الحصاد</div>
+        <textarea class="writing-area" id="text-q4" placeholder="كيف نريد أن نرى أنفسنا في نهاية الطريق؟" oninput="saveData('q4')"></textarea>
+        <span class="save-indicator" id="save-q4">تم الحفظ تلقائياً ✓</span>
+    </div>
+</div>
+
+<script>
+    function saveData(id) {
+        const text = document.getElementById('text-' + id).value;
+        localStorage.setItem('journal_2026_' + id, text);
+        const indicator = document.getElementById('save-' + id);
+        indicator.style.opacity = "1";
+        setTimeout(() => { indicator.style.opacity = "0"; }, 1500);
+    }
+
+    window.onload = () => {
+        ['q1', 'q2', 'q3', 'q4'].forEach(id => {
+            const savedText = localStorage.getItem('journal_2026_' + id);
+            if (savedText) {
+                document.getElementById('text-' + id).value = savedText;
+            }
+        });
+    }
+</scrip
